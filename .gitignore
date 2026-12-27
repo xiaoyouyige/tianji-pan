@@ -1,7 +1,0 @@
-node_modules/
-.pw-browsers/
-.npm-cache/
-.npm-cache-git/
-*.log
-.DS_Store
-Thumbs.db
