@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>天机盘 · 三才六爻</title>
+  <meta name="description" content="天机盘：以天、地、人三才立六爻，结合年月日时四柱干支，生成六爻卦象、经传原文与规则即时成文的三才自解。支持 PC 与 iPhone / iPad 离线使用的 PWA。">
+  <meta name="theme-color" content="#f2ebdc">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="application-name" content="天机盘">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="天机盘">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+  <link rel="preload" as="image" href="./assets/img/luopan-disc.jpg">
+  <link rel="preload" as="image" href="./assets/img/cosmic-bg.jpg">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-skip-link>跳到主要内容</a>
+  <div class="site-grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="天机盘 · 回到问事台">
+        <span class="brand-seal" aria-hidden="true">易</span>
+        <span class="brand-text"><strong>天机盘</strong><small>三才六爻 · 干支演易</small></span>
+      </a>
+      <nav class="top-nav" aria-label="主导航">
+        <a href="#/" data-nav="ask">演卦</a>
+        <a href="#/history" data-nav="history">卦历</a>
+        <a href="#/about" data-nav="about">易例</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="header-install" data-install-trigger hidden>
+          <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+          <span>安装</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="site-main" tabindex="-1">
+    <div id="app">
+      <div class="boot-screen" role="status" aria-live="polite">
+        <span class="boot-seal" aria-hidden="true">易</span>
+        <p>三才列位 · 正在展卷</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">天机盘 <i>·</i> 三才六爻</span>
+      <span class="footer-note">传统文化体验 · 仅供自我觉察 · 不构成任何专业建议</span>
+      <span class="footer-local">所有记录仅存于此设备</span>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="底部导航">
+    <a href="#/" data-nav="ask">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14M5 10h6m3 0h5M5 15h14M5 20h6m3 0h5"/></svg>
+      <span>演卦</span>
+    </a>
+    <a href="#/history" data-nav="history">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg>
+      <span>卦历</span>
+    </a>
+    <a href="#/about" data-nav="about">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16ZM4 19h16"/></svg>
+      <span>易例</span>
+    </a>
+  </nav>
+
+  <div id="castingOverlay" class="casting-overlay" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="manualDialog" class="modal modal--wide" aria-labelledby="manualTitle"></dialog>
+  <dialog id="shareDialog" class="modal" aria-labelledby="shareTitle"></dialog>
+  <dialog id="installDialog" class="modal modal--small" aria-labelledby="installTitle"></dialog>
+
+  <noscript>
+    <div class="noscript-note">天机盘需要启用 JavaScript 才能排历与起卦。请在浏览器设置中允许 JavaScript 后刷新本页。</div>
+  </noscript>
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
